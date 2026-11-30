@@ -120,4 +120,4 @@ photos:
     featured: true
 ---
 
-Two years of blockades, marches, and sleepless nights led to this sea of lights at Slavija Square. The final night before Belgrade went to the polls 🇷🇸
+Two years of blockades, marches, and sleepless nights led to this protest at Slavija Square in Belgrade, the final night before going to the polls 🇷🇸
