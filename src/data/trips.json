@@ -990,7 +990,7 @@
       "arrive": "2026-11-29",
       "depart": "2026-11-30",
       "note": "",
-      "tentative": true
+      "tentative": false
     },
     {
       "name": "Guangzhou",
@@ -1000,6 +1000,17 @@
       "lon": 113.2589581,
       "arrive": "2026-11-30",
       "depart": "2026-12-06",
+      "note": "",
+      "tentative": false
+    },
+    {
+      "name": "Brisbane",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -27.4689623,
+      "lon": 153.0235009,
+      "arrive": "2026-12-06",
+      "depart": "2026-12-09",
       "note": "",
       "tentative": true
     }
