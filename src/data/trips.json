@@ -1010,9 +1010,53 @@
       "lat": -27.4689623,
       "lon": 153.0235009,
       "arrive": "2026-12-06",
-      "depart": "2026-12-09",
+      "depart": "2026-12-10",
       "note": "",
-      "tentative": true
+      "tentative": false
+    },
+    {
+      "name": "Nimbin",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -28.5940455,
+      "lon": 153.2229752,
+      "arrive": "2026-12-10",
+      "depart": "2026-12-11",
+      "note": "",
+      "tentative": false
+    },
+    {
+      "name": "Port Macquarie",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -31.4299499,
+      "lon": 152.9103525,
+      "arrive": "2026-12-11",
+      "depart": "2026-12-12",
+      "note": "",
+      "tentative": false
+    },
+    {
+      "name": "Newcastle",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -32.9192953,
+      "lon": 151.7795348,
+      "arrive": "2026-12-12",
+      "depart": "2026-12-13",
+      "note": "",
+      "tentative": false
+    },
+    {
+      "name": "Sydney",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -33.8698439,
+      "lon": 151.2082848,
+      "arrive": "2026-12-13",
+      "depart": "2026-12-15",
+      "note": "",
+      "tentative": false
     }
   ]
 }
