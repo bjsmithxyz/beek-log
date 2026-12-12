@@ -31,6 +31,7 @@ photos:
     alt: ""
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/010.jpg
     alt: ""
+    featured: true
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/011.jpg
     alt: ""
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/012.jpg
@@ -43,6 +44,7 @@ photos:
     alt: ""
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/016.jpg
     alt: ""
+    featured: true
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/017.jpg
     alt: ""
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/018.jpg
@@ -77,6 +79,7 @@ photos:
     alt: ""
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/033.jpg
     alt: ""
+    featured: true
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/034.jpg
     alt: ""
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/035.jpg
@@ -149,6 +152,7 @@ photos:
         name: Bosnia and Herzegovina
         lat: 44.3053476
         lng: 17.5961467
+    featured: true
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/042.jpg
     alt: ""
     location:
@@ -179,6 +183,7 @@ photos:
         name: Bosnia and Herzegovina
         lat: 44.3053476
         lng: 17.5961467
+    featured: true
   - src: ../../assets/photos/2026-10-kentmere-400-sarajevo-mostar/045.jpg
     alt: ""
     location:
