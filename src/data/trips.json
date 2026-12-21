@@ -1054,7 +1054,29 @@
       "lat": -33.8698439,
       "lon": 151.2082848,
       "arrive": "2026-12-13",
-      "depart": "2026-12-15",
+      "depart": "2026-12-16",
+      "note": "",
+      "tentative": false
+    },
+    {
+      "name": "Canberra",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -35.2975906,
+      "lon": 149.1012676,
+      "arrive": "2026-12-16",
+      "depart": "2026-12-22",
+      "note": "",
+      "tentative": false
+    },
+    {
+      "name": "Melbourne",
+      "country": "Australia",
+      "cc": "AU",
+      "lat": -37.8142454,
+      "lon": 144.9631732,
+      "arrive": "2026-12-22",
+      "depart": "2026-12-24",
       "note": "",
       "tentative": false
     }
