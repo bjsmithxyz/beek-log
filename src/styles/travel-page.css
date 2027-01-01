@@ -47,7 +47,7 @@
 
 .travel-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   margin-top: var(--space-3);
   border-top: 1px solid var(--color-border);
   border-left: 1px solid var(--color-border);
@@ -90,51 +90,6 @@
 
 .travel-facts span { border-bottom: 1px dotted var(--color-border-strong); }
 .travel-facts b { color: var(--color-text-secondary); }
-
-/* Climate: the extremes of the route, as a three-column readout — what stands
-   out, by how much, and where. Named like a directory, as the tabs are. */
-.travel-climate { margin-top: var(--space-6); }
-
-.climate-title {
-  color: var(--color-accent-primary);
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.12em;
-}
-
-.climate-note {
-  margin-top: var(--space-1);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  max-width: 46rem;
-}
-
-.climate-rows {
-  margin-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-}
-
-.climate-row {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 12rem) minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3);
-  background: var(--color-bg-secondary);
-  border-bottom: 1px solid var(--color-border);
-  font-size: var(--font-size-xs);
-}
-
-.climate-label {
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.climate-value {
-  color: var(--color-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.climate-where { color: var(--color-text-secondary); }
 
 .map-stop {
   padding: var(--space-2) var(--space-3);
@@ -185,8 +140,6 @@
 }
 
 .travel-map .leaflet-popup-content b { color: var(--color-text-primary); }
-.travel-map .popup-current { color: var(--color-accent-tertiary); }
-.travel-map .popup-future { color: var(--color-accent-secondary); }
 .travel-map .popup-muted { color: var(--color-text-muted); }
 
 .travel-map-stops {
@@ -203,25 +156,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);
-}
-
-.map-stop.current { color: var(--color-accent-tertiary); border-color: var(--color-accent-tertiary); }
-
-.map-stop.planned,
-.map-stop.planned:hover {
-  color: var(--color-accent-secondary);
-  border-color: var(--color-accent-secondary);
-}
-
-.map-stop-ahead {
-  display: flex;
-  flex: none;
-  align-items: center;
-  align-self: stretch;
-  padding: 0 var(--space-1);
-  color: var(--color-accent-secondary);
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.08em;
 }
 
 .map-stop-photos {
@@ -248,92 +182,34 @@
   border-top: 1px solid var(--color-border);
 }
 
-.timeline-year {
-  padding: var(--space-3) 0 var(--space-2);
-  color: var(--color-accent-primary);
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.12em;
-}
-
-.timeline-year-toggle {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.timeline-year-toggle:hover,
-.timeline-year-toggle:focus-visible { color: var(--color-accent-tertiary); }
-
-.timeline-state { color: var(--color-text-muted); }
-.timeline-year-toggle[aria-expanded='true'] .timeline-state::before { content: '[-]'; }
-.timeline-year-toggle[aria-expanded='false'] .timeline-state::before { content: '[+]'; }
-
-/* Same grid-rows collapse the homepage tree uses, so both indexes animate
-   identically and a closed year leaves the tab order via `inert`. */
-.timeline-collapse {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition: grid-template-rows var(--transition-slow), opacity var(--transition-base);
-}
-
-.timeline-collapse[data-collapsed='true'] { grid-template-rows: 0fr; opacity: 0; }
-.timeline-collapse-inner { min-height: 0; overflow: hidden; }
-
-/* Without dates the row is a single column; the 3px accent stays as the
-   timeline spine, and turns cyan on the stop being published as "now". */
+/* The snapshot timeline is an ordered place list, not a dated itinerary. */
 .timeline-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(8rem, auto);
+  align-items: baseline;
+  gap: var(--space-3);
   padding: var(--space-3);
   background: var(--color-bg-secondary);
   border-top: 1px solid var(--color-border);
   border-left: 3px solid var(--color-accent-primary);
 }
 
-.timeline-collapse-inner > .timeline-row:first-child { border-top: 0; }
-
-.timeline-row.current { border-left-color: var(--color-accent-tertiary); }
+.timeline-row:first-child { border-top: 0; }
 .timeline-row strong { color: var(--color-text-primary); }
-.timeline-row > span { margin-left: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-xs); }
-.timeline-row .timeline-here { color: var(--color-accent-tertiary); }
-.timeline-row .timeline-month { color: var(--color-text-secondary); letter-spacing: 0.08em; }
-.timeline-row .timeline-dates { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-
-/* Typical high/low for that month, pushed to the end of the row so the stop
-   names stay the column you scan. */
-.timeline-row .timeline-climate {
-  float: right;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  font-variant-numeric: tabular-nums;
-}
+.timeline-index { color: var(--color-accent-primary); font-variant-numeric: tabular-nums; }
+.timeline-country { color: var(--color-text-muted); font-size: var(--font-size-xs); }
 
 .travel-empty { padding: var(--space-6); border: 1px solid var(--color-border); }
 
 @media (max-width: 700px) {
   .travel-stats { grid-template-columns: repeat(2, 1fr); }
   .travel-map { height: 430px; min-height: 320px; }
-  .climate-row { grid-template-columns: 7rem minmax(0, 1fr); }
-  .climate-where { grid-column: 2; }
 }
 
 @media (max-width: 420px) {
   .travel-stat { padding: var(--space-3); }
   .travel-stat strong { font-size: var(--font-size-xl); }
   .travel-map { height: 380px; }
-  .timeline-row { padding: var(--space-2); }
-  .timeline-row > span { display: block; margin-left: 0; }
-  /* Stacked rows have no right edge worth aligning to. */
-  .timeline-row .timeline-climate { float: none; }
-  .climate-row { grid-template-columns: 1fr; gap: var(--space-1); }
-  /* Stacked, the country ends a line — a trailing comma would dangle. */
-  .timeline-comma { display: none; }
+  .timeline-row { grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2); }
+  .timeline-country { grid-column: 2; }
 }

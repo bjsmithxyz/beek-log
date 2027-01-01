@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import tripData from '../../data/trips.json';
-import climate from '../../data/climate.json';
 import { assertValidTrip } from '@beek/shared/trip-validation';
 import { publicTrip } from '@beek/shared/trip-public';
 import { getPhotoRolls, byDateDesc } from '../../lib/collections';
@@ -11,17 +10,13 @@ import '../../styles/travel-page.css';
 
 assertValidTrip(tripData);
 
-// Everything below derives from the *published* subset. trips.json itself is
-// never handed to the browser: it holds the live/future schedule, notes and
-// tentative flags. Only completed non-tentative stays may carry exact dates.
-// Climate normals are joined in here rather than fetched in the browser — the
-// page reaches no origin but the map tiles, and the cache only ever answers for
-// a visited place and month.
-const published = publicTrip(tripData, new Date(), climate);
+// trips.json remains private to the build. publicTrip reduces it to a static,
+// date-free snapshot of non-tentative places before anything reaches the page.
+const published = publicTrip(tripData);
 const photoRolls = (await getPhotoRolls()).sort(byDateDesc);
 const stopPhotoLinks = buildStopPhotoLinks(published.stops, photoRolls);
 
-const description = "Places I've been, with exact dates for completed stays, and the route ahead.";
+const description = "Places I've been, in order — no dates, no onward plans.";
 const jsonLd = {
   '@type': 'CreativeWork',
   name: tripData.meta.title,
@@ -44,7 +39,7 @@ const jsonLd = {
       <div class="travel-header">
         {/* Named as a directory, like other/ and photos/ — the itinerary's own
             meta.title stays clean for structured data. */}
-        <PageHeader title={`${tripData.meta.title}/`} />
+        <PageHeader title={`${tripData.meta.title}/`} description={description} />
       </div>
 
       <nav class="travel-tabs" role="tablist" aria-label="Travel sections">
@@ -57,7 +52,6 @@ const jsonLd = {
         <section id="travel-panel-stats" role="tabpanel" aria-labelledby="travel-tab-stats" data-travel-panel="stats">
           <div class="travel-stats" id="travel-stats" aria-label="Trip statistics"></div>
           <div class="travel-facts" id="travel-facts"></div>
-          <div class="travel-climate" id="travel-climate"></div>
         </section>
 
         <section id="travel-panel-route" role="tabpanel" aria-labelledby="travel-tab-route" data-travel-panel="route" hidden>

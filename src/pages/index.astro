@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteTree from '../components/SiteTree.astro';
 import { getOtherEntries, getPhotoRolls, byDateDesc } from '../lib/collections';
 import tripData from '../data/trips.json';
-import climate from '../data/climate.json';
 import { assertValidTrip } from '@beek/shared/trip-validation';
 import { publicTrip } from '@beek/shared/trip-public';
 import { flagOf } from '@beek/shared/trip-runtime';
@@ -22,18 +21,13 @@ const rollTreeItems = allRolls.map((entry) => ({
   meta: entry.data.date.toISOString().slice(0, 10),
 }));
 
-// Where I am, at a glance, on the page everyone lands on first. The full
-// itinerary lives at /travel/; this is only ever the current or last-seen
-// published stop, fixed at build time like the rest of the public trip data.
+// A final place at a glance on the page everyone lands on first. The full
+// itinerary lives in the authenticated admin; the public badge is fixed to the
+// last place in the date-free travel snapshot.
 assertValidTrip(tripData);
-const publishedTrip = publicTrip(tripData, new Date(), climate);
-const currentStop = publishedTrip.currentIndex >= 0 ? publishedTrip.stops[publishedTrip.currentIndex] : null;
+const publishedTrip = publicTrip(tripData);
 const lastSeenStop = publishedTrip.stops.at(-1) ?? null;
-const travelBadge = currentStop
-  ? { label: 'now', stop: currentStop }
-  : lastSeenStop
-    ? { label: 'last seen in', stop: lastSeenStop }
-    : null;
+const travelBadge = lastSeenStop ? { label: 'last seen in', stop: lastSeenStop } : null;
 ---
 
 <BaseLayout breadcrumbs={[{ label: '~/beek', href: '/' }]}>

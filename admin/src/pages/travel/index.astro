@@ -18,6 +18,11 @@ import { publicSite } from '../../data/site';
     </Fragment>
   </PageHeader>
 
+  <aside class="travel-privacy-note" aria-label="Travel publication privacy">
+    <strong>authenticated view</strong>
+    <p>Exact dates, forward plans and tentative stops stay here and are never published to bjsmith.xyz.</p>
+  </aside>
+
   <p class="editor-status" id="editor-status" role="status">Loading the itinerary from GitHub…</p>
   <section class="error-panel" id="editor-errors" role="alert" hidden>
     <h2>fix these fields</h2>
@@ -83,6 +88,9 @@ import { publicSite } from '../../data/site';
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .review-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .travel-privacy-note { margin: 0 0 var(--space-6); padding: .75rem 1rem; border: 1px solid var(--amber); background: var(--panel); box-shadow: 3px 3px 0 var(--amber); }
+  .travel-privacy-note strong { color: var(--amber); font-size: var(--font-size-xs); letter-spacing: .08em; text-transform: uppercase; }
+  .travel-privacy-note p { margin: .35rem 0 0; color: var(--text-soft); font-size: var(--font-size-sm); }
   .editor-status { min-height: 1.6rem; color: var(--text-muted); font-size: var(--font-size-sm); }
   /* Unpublished changes read as a live, pulsing green box so they are hard to
      miss before review. It stays block-level and shrink-wrapped rather than
